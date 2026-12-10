@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "OWA",
     short_name: "OWA",
-    description: "Campus transport payments — pay drivers, track rides, and manage your wallet.",
+    description: "Campus transport payments. Pay drivers, track rides, and manage your wallet.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

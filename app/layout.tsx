@@ -7,7 +7,7 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "OWA",
-  description: "Campus transport payments — pay drivers, track rides, and manage your wallet.",
+  description: "Campus transport payments. Pay drivers, track rides, and manage your wallet.",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
