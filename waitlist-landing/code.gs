@@ -23,7 +23,10 @@
  *                body: JSON.stringify({ email }) }).then(r => r.json())
  *
  * Response:
- *   {"ok": true, "added": 2, "duplicates": 1, "invalid": ["bad@"], "total": 3}
+ *   {"ok": true, "added": 2, "duplicates": 1, "invalid": ["bad@"], "total": 3, "count": 120}
+ *   ("count" is how many emails are on the waitlist after this request.)
+ *
+ * Live count (GET):  <exec URL>?action=count  ->  {"ok": true, "count": 120}
  */
 
 var CONFIG = {
@@ -32,6 +35,7 @@ var CONFIG = {
   MAX_PER_REQUEST: 5000, // cap on a single bulk request
   LOCK_TIMEOUT_MS: 30000, // how long a request waits for other writes to finish
   HONEYPOT_FIELD: 'website', // hidden form field; bots fill it, humans don't
+  COUNT_CACHE_SECONDS: 10, // live-count reads are served from cache this long
 };
 
 var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
@@ -62,9 +66,30 @@ function doPost(e) {
   }
 }
 
-/** Health check: GET the /exec URL to confirm the deployment is live. */
-function doGet() {
+/**
+ * GET ?action=count -> live waitlist size for the landing page.
+ * Plain GET is a health check to confirm the deployment is live.
+ */
+function doGet(e) {
+  var action = e && e.parameter ? e.parameter.action : '';
+  if (action === 'count') {
+    try {
+      return json_({ ok: true, count: getCount_() });
+    } catch (err) {
+      return json_({ ok: false, error: String(err && err.message ? err.message : err) });
+    }
+  }
   return json_({ ok: true, service: 'owa-waitlist' });
+}
+
+/** Emails on the waitlist (rows below the header), cached briefly so many visitors don't each read the sheet. */
+function getCount_() {
+  var cache = CacheService.getScriptCache();
+  var cached = cache.get('count');
+  if (cached !== null) return Number(cached);
+  var count = Math.max(0, getSheet_().getLastRow() - 1);
+  cache.put('count', String(count), CONFIG.COUNT_CACHE_SECONDS);
+  return count;
 }
 
 /**
@@ -110,12 +135,16 @@ function addEmails_(rawEmails, source) {
       SpreadsheetApp.flush();
     }
 
+    var count = Math.max(0, sheet.getLastRow() - 1);
+    CacheService.getScriptCache().put('count', String(count), CONFIG.COUNT_CACHE_SECONDS);
+
     return {
       ok: true,
       added: rows.length,
       duplicates: batchDuplicates + (candidates.length - rows.length),
       invalid: invalid,
       total: rawEmails.length,
+      count: count,
     };
   } finally {
     lock.releaseLock();

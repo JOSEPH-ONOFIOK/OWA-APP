@@ -205,6 +205,93 @@ function showSuccess(alreadyJoined) {
   openModal("success");
 }
 
+/* ---------- live waitlist count ---------- */
+
+const COUNT_POLL_MS = 15000;
+const countBadges = document.querySelectorAll("[data-live-count]");
+const numberFormat = new Intl.NumberFormat("en");
+let shownCount = null;
+let countFrame = 0;
+let pollTimer = null;
+
+function renderCount(value) {
+  const n = Math.round(value);
+  countBadges.forEach((badge) => {
+    badge.querySelector(".live-num").textContent = numberFormat.format(n);
+    badge.querySelector(".live-label").textContent =
+      n === 1 ? "person has joined the waitlist" : "people have joined the waitlist";
+  });
+}
+
+function setLiveCount(next) {
+  if (!Number.isFinite(next) || next < 0) return;
+  // Nothing to brag about yet: keep the badge hidden at zero.
+  if (next === 0) return;
+
+  const first = shownCount === null;
+  const from = first ? Math.max(0, Math.round(next * 0.6)) : shownCount;
+  if (!first && next === shownCount) return;
+  const grew = !first && next > shownCount;
+  shownCount = next;
+  countBadges.forEach((badge) => (badge.hidden = false));
+
+  cancelAnimationFrame(countFrame);
+  if (reduceMotion.matches || from === next) {
+    renderCount(next);
+  } else {
+    // Count up with a strong ease-out so it lands softly on the real number.
+    const duration = first ? 1400 : 700;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 4);
+      renderCount(from + (next - from) * eased);
+      if (t < 1) countFrame = requestAnimationFrame(tick);
+    };
+    countFrame = requestAnimationFrame(tick);
+  }
+
+  if (grew) {
+    countBadges.forEach((badge) => {
+      const num = badge.querySelector(".live-num");
+      num.classList.remove("is-bumped");
+      void num.offsetWidth;
+      num.classList.add("is-bumped");
+    });
+  }
+}
+
+async function refreshCount() {
+  try {
+    const res = await fetch(`${WAITLIST_ENDPOINT}?action=count`, { cache: "no-store" });
+    const data = await res.json();
+    if (data.ok && typeof data.count === "number") setLiveCount(data.count);
+  } catch {
+    // Offline or endpoint without a count: keep whatever is showing.
+  }
+}
+
+function schedulePoll() {
+  clearTimeout(pollTimer);
+  if (document.visibilityState === "visible") {
+    pollTimer = setTimeout(async () => {
+      await refreshCount();
+      schedulePoll();
+    }, COUNT_POLL_MS);
+  }
+}
+
+// Poll only while the tab is visible; catch up straight away when it comes back.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshCount();
+  schedulePoll();
+});
+
+if (countBadges.length) {
+  refreshCount();
+  schedulePoll();
+}
+
 /* ---------- forms ---------- */
 
 async function submitEmail(email, source, honeypotValue) {
@@ -267,6 +354,7 @@ function wireForm(form, source) {
         return;
       }
       form.reset();
+      if (typeof data.count === "number") setLiveCount(data.count);
       showSuccess(data.added === 0);
     } catch (err) {
       console.error(err);

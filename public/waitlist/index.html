@@ -65,7 +65,13 @@
     <section class="container hero">
       <h1 data-reveal="words">Move Faster on Campus with OWA</h1>
       <p class="lead" data-reveal>Enjoy a smarter campus transportation experience with convenient digital payments and easy access to bus tickets</p>
-      <div class="hero-cta" data-reveal><a class="btn" href="#join" data-open-waitlist>Join Waitlist</a></div>
+      <div class="hero-cta" data-reveal>
+        <a class="btn" href="#join" data-open-waitlist>Join Waitlist</a>
+        <p class="live-count" data-live-count hidden>
+          <span class="live-dot" aria-hidden="true"></span>
+          <span><strong class="live-num">0</strong> <span class="live-label">people have joined the waitlist</span></span>
+        </p>
+      </div>
       <img class="hero-img" data-reveal="clip" src="/waitlist/assets/hero.webp" width="357" height="272"
            alt="Smiling student in an OWA t-shirt holding a phone showing the OWA app" fetchpriority="high" />
     </section>
@@ -152,6 +158,12 @@
     <section id="join" class="container join" aria-labelledby="join-title">
       <h2 id="join-title" data-reveal class="section-title strong">Be among the first to try OWA</h2>
       <p class="sub" data-reveal>Join the waitlist and get early access when we launch.</p>
+      <div class="join-count" data-reveal>
+        <p class="live-count" data-live-count hidden>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span><strong class="live-num">0</strong> <span class="live-label">people have joined the waitlist</span></span>
+          </p>
+      </div>
 
       <form id="waitlist-form" class="join-form" data-reveal novalidate>
         <label for="email" class="sr-only">Email address</label>
