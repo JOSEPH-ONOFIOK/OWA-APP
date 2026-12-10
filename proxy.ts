@@ -4,16 +4,16 @@ import type { NextRequest } from "next/server";
 /**
  * Pre-launch lockdown: only the waitlist page is public.
  *
- * - "/" serves the static waitlist page from public/waitlist/index.html.
- * - Every other page route (app, onboarding, admin, …) temporarily redirects to "/".
+ * - "/waitlist" (the shareable URL) serves the static page from public/waitlist/index.html.
+ * - "/" and every other page route (app, onboarding, admin, …) temporarily redirect there.
  *
  * To reopen the app, delete this file (or narrow the matcher below).
  */
 export function proxy(request: NextRequest) {
-  if (request.nextUrl.pathname === "/") {
+  if (request.nextUrl.pathname === "/waitlist") {
     return NextResponse.rewrite(new URL("/waitlist/index.html", request.url));
   }
-  return NextResponse.redirect(new URL("/", request.url));
+  return NextResponse.redirect(new URL("/waitlist", request.url));
 }
 
 export const config = {
