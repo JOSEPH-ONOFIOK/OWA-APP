@@ -20,6 +20,6 @@ export const config = {
   matcher: [
     // Everything except the waitlist's own files, Next build assets, and the
     // service worker / icons (so already-installed PWAs can still update).
-    "/((?!waitlist/|_next/|sw\\.js|swe-worker|manifest\\.webmanifest|favicon\\.svg|icons/|icons\\.svg).*)",
+    "/((?!waitlist/|_next/|sw\\.js|swe-worker|manifest\\.webmanifest|favicon\\.ico|icons/|icons\\.svg).*)",
   ],
 };
