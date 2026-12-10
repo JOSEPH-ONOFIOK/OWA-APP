@@ -11,16 +11,97 @@ const SUCCESS_TEXT = {
     "You're already on the OWA waitlist. We'll keep you updated with exciting news and launch announcements.",
 };
 
+/* ---------- motion helpers ---------- */
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- entrance + scroll reveals ---------- */
+
+// Split the headline into words so each can rise in on its own beat.
+document.querySelectorAll('[data-reveal="words"]').forEach((el) => {
+  const text = el.textContent.trim();
+  el.setAttribute("aria-label", text);
+  el.textContent = "";
+  text.split(/\s+/).forEach((word, i, words) => {
+    const span = document.createElement("span");
+    span.className = "word";
+    span.setAttribute("aria-hidden", "true");
+    span.style.setProperty("--w", i);
+    span.textContent = word;
+    el.append(span);
+    if (i < words.length - 1) el.append(" ");
+  });
+});
+
+function reveal(el, delayMs) {
+  el.style.setProperty("--reveal-delay", `${delayMs}ms`);
+  // Don't unclip an image that hasn't loaded yet; wait for it.
+  if (el.tagName === "IMG" && !el.complete) {
+    el.decode().catch(() => {}).finally(() => el.classList.add("is-in"));
+  } else {
+    el.classList.add("is-in");
+  }
+}
+
+const revealEls = document.querySelectorAll("[data-reveal]");
+
+if ("IntersectionObserver" in window) {
+  let firstBatch = true;
+  const observer = new IntersectionObserver(
+    (entries) => {
+      // Elements that arrive together cascade in, top to bottom.
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      const step = firstBatch ? 90 : 70; // the opening sequence breathes a little more
+      visible.forEach((entry, i) => {
+        reveal(entry.target, Math.min(i, 6) * step);
+        observer.unobserve(entry.target);
+      });
+      if (visible.length) firstBatch = false;
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+  );
+  revealEls.forEach((el) => observer.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("is-in"));
+}
+
 /* ---------- modal ---------- */
 
 const modal = document.getElementById("waitlist-modal");
 const formView = modal.querySelector('[data-view="form"]');
 const successView = modal.querySelector('[data-view="success"]');
 const successText = modal.querySelector(".success-text");
+let closeTimer = null;
+
+function playEntering(viewEl) {
+  [...viewEl.children].forEach((child, i) => child.style.setProperty("--i", i));
+  viewEl.classList.remove("is-entering");
+  void viewEl.offsetWidth; // restart the animations
+  viewEl.classList.add("is-entering");
+}
+
 function showView(view) {
+  const next = view === "form" ? formView : successView;
+  const switching = modal.open && next.hidden;
+  const fromHeight = switching ? modal.getBoundingClientRect().height : 0;
+
   formView.hidden = view !== "form";
   successView.hidden = view !== "success";
   modal.setAttribute("aria-labelledby", view === "form" ? "modal-title" : "success-title");
+  playEntering(next);
+
+  // Morph the panel between the two views' heights instead of jumping.
+  if (switching && !reduceMotion.matches) {
+    const toHeight = modal.getBoundingClientRect().height;
+    modal.style.overflow = "hidden";
+    const morph = modal.animate([{ height: `${fromHeight}px` }, { height: `${toHeight}px` }], {
+      duration: 420,
+      easing: "cubic-bezier(0.77, 0, 0.175, 1)",
+    });
+    morph.finished.catch(() => {}).finally(() => modal.style.removeProperty("overflow"));
+  }
 }
 
 function openModal(view) {
@@ -31,6 +112,10 @@ function openModal(view) {
     status.className = "form-status modal-status";
     document.getElementById("modal-email").removeAttribute("aria-invalid");
   }
+  // Reopening mid-exit: cancel the exit.
+  clearTimeout(closeTimer);
+  modal.classList.remove("is-closing");
+
   showView(view);
   if (!modal.open) {
     modal.showModal();
@@ -40,12 +125,34 @@ function openModal(view) {
   else modal.querySelector("[data-close-modal]").focus();
 }
 
-function closeModal() {
-  modal.close();
+function finishClose() {
+  clearTimeout(closeTimer);
+  modal.classList.remove("is-closing");
+  if (modal.open) modal.close();
 }
 
+function closeModal() {
+  if (!modal.open || modal.classList.contains("is-closing")) return;
+  modal.classList.add("is-closing");
+  // Close when the exit animation ends (timer is a safety net).
+  closeTimer = setTimeout(finishClose, 260);
+}
+
+modal.addEventListener("animationend", (event) => {
+  if (event.target === modal && modal.classList.contains("is-closing")) finishClose();
+});
+
 modal.addEventListener("close", () => {
+  // Also covers the browser closing the dialog directly (it may skip "cancel").
+  clearTimeout(closeTimer);
+  modal.classList.remove("is-closing");
   document.documentElement.classList.remove("modal-open");
+});
+
+// Esc: run the exit animation instead of vanishing.
+modal.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeModal();
 });
 
 // Click on the backdrop (outside the panel) closes the modal.

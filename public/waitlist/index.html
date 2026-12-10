@@ -30,40 +30,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/waitlist/styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <header class="container top">
-    <img class="logo" src="/waitlist/assets/logo.png" width="72" height="19" alt="OWA" />
+    <img class="logo" data-reveal src="/waitlist/assets/logo.png" width="72" height="19" alt="OWA" />
   </header>
 
   <main>
     <section class="container hero">
-      <h1>Move Faster on Campus with OWA</h1>
-      <p class="lead">Enjoy a smarter campus transportation experience with convenient digital payments and easy access to bus tickets</p>
-      <a class="btn" href="#join" data-open-waitlist>Join Waitlist</a>
-      <img class="hero-img" src="/waitlist/assets/hero.webp" width="357" height="272"
+      <h1 data-reveal="words">Move Faster on Campus with OWA</h1>
+      <p class="lead" data-reveal>Enjoy a smarter campus transportation experience with convenient digital payments and easy access to bus tickets</p>
+      <div class="hero-cta" data-reveal><a class="btn" href="#join" data-open-waitlist>Join Waitlist</a></div>
+      <img class="hero-img" data-reveal="clip" src="/waitlist/assets/hero.webp" width="357" height="272"
            alt="Smiling student in an OWA t-shirt holding a phone showing the OWA app" fetchpriority="high" />
     </section>
 
     <section class="container problems" aria-labelledby="problems-title">
-      <h2 id="problems-title" class="section-title">Transport on campus shouldn’t be stressful</h2>
+      <h2 id="problems-title" data-reveal class="section-title">Transport on campus shouldn’t be stressful</h2>
       <ul class="cards">
-        <li class="card">
+        <li class="card" data-reveal>
           <span class="card-icon"><img src="/waitlist/assets/icon-wallet.svg" width="24" height="24" alt="" /></span>
           <h3>No change from drivers</h3>
           <p>Paying with cash often leads to delays when drivers don’t have change.</p>
         </li>
-        <li class="card">
+        <li class="card" data-reveal>
           <span class="card-icon"><img src="/waitlist/assets/icon-ticket.svg" width="24" height="24" alt="" /></span>
           <h3>Withdrawing for every ticket purchase</h3>
           <p>Every single withdrawal to purchase a ticket takes hidden money charges</p>
         </li>
-        <li class="card">
+        <li class="card" data-reveal>
           <span class="card-icon"><img src="/waitlist/assets/icon-clock.svg" width="24" height="24" alt="" /></span>
           <h3>Delays and missed classes</h3>
           <p>Time spent sorting payments can make you late for important classes.</p>
         </li>
-        <li class="card">
+        <li class="card" data-reveal>
           <span class="card-icon"><img src="/waitlist/assets/icon-chart.svg" width="24" height="24" alt="" /></span>
           <h3>No way to track spending</h3>
           <p>It’s hard to keep track of how much you spend on daily transport.</p>
@@ -73,62 +74,62 @@
 
     <section class="better" aria-labelledby="better-title">
       <div class="container">
-        <div class="better-head">
-          <h2 id="better-title" class="section-title">A better way to move</h2>
+        <div class="better-head" data-reveal>
+          <h2 id="better-title" data-reveal class="section-title">A better way to move</h2>
           <p>OWA makes transport payments simple, fast, and trackable.</p>
         </div>
 
-        <p class="eyebrow">Features:</p>
+        <p class="eyebrow" data-reveal>Features:</p>
         <ul class="bullets">
-          <li>Quick &amp; Easy Ticket Purchase</li>
-          <li>Track your transport expenses</li>
+          <li data-reveal>Quick &amp; Easy Ticket Purchase</li>
+          <li data-reveal>Track your transport expenses</li>
         </ul>
-        <img class="feature-img" src="/waitlist/assets/feature-tickets.webp" width="358" height="264" loading="lazy"
+        <img class="feature-img" data-reveal="clip" src="/waitlist/assets/feature-tickets.webp" width="358" height="264" loading="lazy"
              alt="OWA screens showing a ticket purchase review and weekly transport spending" />
 
         <ul class="bullets bullets-gap">
-          <li>Designed for Students &amp; Staff</li>
+          <li data-reveal>Designed for Students &amp; Staff</li>
         </ul>
-        <img class="feature-img" src="/waitlist/assets/feature-students.webp" width="358" height="264" loading="lazy"
+        <img class="feature-img" data-reveal="clip" src="/waitlist/assets/feature-students.webp" width="358" height="264" loading="lazy"
              alt="OWA home screen with account balance, fund wallet and buy ticket buttons" />
       </div>
     </section>
 
     <section class="container how" aria-labelledby="how-title">
-      <h2 id="how-title" class="section-title">How it works</h2>
+      <h2 id="how-title" data-reveal class="section-title">How it works</h2>
       <ol class="steps">
         <li class="step">
-          <p class="step-num">Step 1</p>
-          <h3>Add money to your wallet</h3>
-          <p class="step-text">Fund your wallet securely and get ready to pay for ride with ease.</p>
-          <img src="/waitlist/assets/step-1.webp" width="357" height="346" loading="lazy" alt="OWA Add Money screen with bank transfer option" />
+          <p class="step-num" data-reveal>Step 1</p>
+          <h3 data-reveal>Add money to your wallet</h3>
+          <p class="step-text" data-reveal>Fund your wallet securely and get ready to pay for ride with ease.</p>
+          <img data-reveal="clip" src="/waitlist/assets/step-1.webp" width="357" height="346" loading="lazy" alt="OWA Add Money screen with bank transfer option" />
         </li>
         <li class="step">
-          <p class="step-num">Step 2</p>
-          <h3>Choose your route</h3>
-          <p class="step-text">Select your preferred campus route and view available tickets.</p>
-          <img src="/waitlist/assets/step-2.webp" width="357" height="326" loading="lazy" alt="OWA Buy Ticket screen listing campus routes and fares" />
+          <p class="step-num" data-reveal>Step 2</p>
+          <h3 data-reveal>Choose your route</h3>
+          <p class="step-text" data-reveal>Select your preferred campus route and view available tickets.</p>
+          <img data-reveal="clip" src="/waitlist/assets/step-2.webp" width="357" height="326" loading="lazy" alt="OWA Buy Ticket screen listing campus routes and fares" />
         </li>
         <li class="step">
-          <p class="step-num">Step 3</p>
-          <h3>Purchase Your Ticket</h3>
-          <p class="step-text">Use your OWA wallet to conveniently buy your e-ticket.</p>
-          <img src="/waitlist/assets/step-3.webp" width="357" height="346" loading="lazy" alt="OWA Review Purchase screen paying with wallet" />
+          <p class="step-num" data-reveal>Step 3</p>
+          <h3 data-reveal>Purchase Your Ticket</h3>
+          <p class="step-text" data-reveal>Use your OWA wallet to conveniently buy your e-ticket.</p>
+          <img data-reveal="clip" src="/waitlist/assets/step-3.webp" width="357" height="346" loading="lazy" alt="OWA Review Purchase screen paying with wallet" />
         </li>
         <li class="step">
-          <p class="step-num">Step 4</p>
-          <h3>Get Verified and Board</h3>
-          <p class="step-text">Present your QR code to an authorised operator on or before boarding.</p>
-          <img src="/waitlist/assets/step-4.webp" width="357" height="326" loading="lazy" alt="OWA ticket QR code with a ticket successfully validated message" />
+          <p class="step-num" data-reveal>Step 4</p>
+          <h3 data-reveal>Get Verified and Board</h3>
+          <p class="step-text" data-reveal>Present your QR code to an authorised operator on or before boarding.</p>
+          <img data-reveal="clip" src="/waitlist/assets/step-4.webp" width="357" height="326" loading="lazy" alt="OWA ticket QR code with a ticket successfully validated message" />
         </li>
       </ol>
     </section>
 
     <section id="join" class="container join" aria-labelledby="join-title">
-      <h2 id="join-title" class="section-title strong">Be among the first to try OWA</h2>
-      <p class="sub">Join the waitlist and get early access when we launch.</p>
+      <h2 id="join-title" data-reveal class="section-title strong">Be among the first to try OWA</h2>
+      <p class="sub" data-reveal>Join the waitlist and get early access when we launch.</p>
 
-      <form id="waitlist-form" class="join-form" novalidate>
+      <form id="waitlist-form" class="join-form" data-reveal novalidate>
         <label for="email" class="sr-only">Email address</label>
         <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
                placeholder="Enter your email address" required />
@@ -143,39 +144,39 @@
     </section>
 
     <section class="container faq" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="section-title strong">FAQ’s</h2>
-      <p class="sub">Everything you need to know about OWA</p>
+      <h2 id="faq-title" data-reveal class="section-title strong">FAQ’s</h2>
+      <p class="sub" data-reveal>Everything you need to know about OWA</p>
 
       <div class="faq-list">
-        <details>
+        <details data-reveal>
           <summary>What is OWA?</summary>
           <p>OWA is a campus transport app. You keep money in an OWA wallet, buy bus e-tickets on your phone and pay for rides without cash.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>How does OWA work?</summary>
           <p>Add money to your wallet, choose your route, buy your e-ticket, then show its QR code to an authorised operator when you board.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Who can use OWA?</summary>
           <p>OWA is designed for students and staff who use campus transport, and for the drivers who carry them.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Is OWA available now?</summary>
           <p>Not yet. Join the waitlist and we’ll email you as soon as early access opens.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>How do I purchase a bus ticket?</summary>
           <p>Pick where you’re going, choose how many tickets you need and pay from your OWA wallet. Each ticket gets its own reference.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>How does ticket verification work?</summary>
           <p>Every ticket has a unique QR code. An authorised operator scans it on or before boarding to confirm it’s valid.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Is my money safe?</summary>
           <p>Your account is protected by your password and a transaction PIN. We’ll share full details of how wallet funds are held before launch.</p>
         </details>
-        <details>
+        <details data-reveal>
           <summary>Will there be extra charges?</summary>
           <p>Any fees will be shown clearly before you pay. You won’t need a separate withdrawal for each ticket you buy.</p>
         </details>
@@ -184,7 +185,7 @@
   </main>
 
   <footer class="footer">
-    <div class="container">
+    <div class="container" data-reveal>
       <img src="/waitlist/assets/logo-white.png" width="55" height="15" alt="OWA" />
       <p>OWA is building the future of campus transport payments.</p>
     </div>
