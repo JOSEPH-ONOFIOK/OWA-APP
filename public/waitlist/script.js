@@ -1,5 +1,6 @@
-// Paste your Apps Script web app URL here (Deploy → Web app → the URL ending in /exec).
-const WAITLIST_ENDPOINT = "";
+// Apps Script web app (waitlist-landing/code.gs) that writes emails to the Google Sheet.
+const WAITLIST_ENDPOINT =
+  "https://script.google.com/macros/s/AKfycbzNU8vckQN4HBAsimNWQvsOn8m0VDVW6LLNxOPBldHfQS10LAdsxfEgpVCxg5uHLA0D/exec";
 
 const EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
