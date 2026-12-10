@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://www.owaapp.site/waitlist/og.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/waitlist/styles.css" />
 </head>
 <body>
@@ -40,7 +40,7 @@
     <section class="container hero">
       <h1>Move Faster on Campus with OWA</h1>
       <p class="lead">Enjoy a smarter campus transportation experience with convenient digital payments and easy access to bus tickets</p>
-      <a class="btn" href="#join">Join Waitlist</a>
+      <a class="btn" href="#join" data-open-waitlist>Join Waitlist</a>
       <img class="hero-img" src="/waitlist/assets/hero.webp" width="357" height="272"
            alt="Smiling student in an OWA t-shirt holding a phone showing the OWA app" fetchpriority="high" />
     </section>
@@ -189,6 +189,39 @@
       <p>OWA is building the future of campus transport payments.</p>
     </div>
   </footer>
+
+  <!-- Waitlist modal: sign-up form view and success view (Figma "Popup Modal" / "Success state") -->
+  <dialog id="waitlist-modal" class="modal" aria-labelledby="modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close">
+      <img src="/waitlist/assets/icon-close.svg" width="24" height="24" alt="" />
+    </button>
+
+    <div class="modal-view" data-view="form">
+      <img class="modal-logo" src="/waitlist/assets/logo.png" width="72" height="19" alt="OWA" />
+      <h2 id="modal-title" class="modal-title">Be the First to Know!</h2>
+      <p class="modal-text">Join the OWA waitlist and get updates, early access and more information about our launch.</p>
+
+      <form id="modal-form" class="modal-form" novalidate>
+        <label for="modal-email" class="modal-label">Email address</label>
+        <input id="modal-email" name="email" type="email" inputmode="email" autocomplete="email"
+               placeholder="enter your email address" required />
+        <div class="hp" aria-hidden="true">
+          <label for="modal-website">Website</label>
+          <input id="modal-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <p class="form-status modal-status" role="status" aria-live="polite"></p>
+        <button class="btn modal-btn" type="submit">Join waitlist</button>
+      </form>
+
+      <p class="modal-note">By joining, you agree to receive updates from OWA. We respect your privacy.</p>
+    </div>
+
+    <div class="modal-view" data-view="success" hidden>
+      <span class="success-icon"><img src="/waitlist/assets/icon-success.svg" width="85" height="85" alt="" /></span>
+      <h2 id="success-title" class="modal-title success-title">You’re on the list!</h2>
+      <p class="modal-text success-text">You've successfully joined the OWA waitlist. We'll keep you updated with exciting news and launch announcements.</p>
+    </div>
+  </dialog>
 
   <script src="/waitlist/script.js" defer></script>
 </body>
