@@ -45,7 +45,11 @@ function reveal(el, delayMs) {
 
 const revealEls = document.querySelectorAll("[data-reveal]");
 
-if ("IntersectionObserver" in window) {
+function startReveals() {
+  if (!("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-in"));
+    return;
+  }
   let firstBatch = true;
   const observer = new IntersectionObserver(
     (entries) => {
@@ -63,8 +67,35 @@ if ("IntersectionObserver" in window) {
     { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
   );
   revealEls.forEach((el) => observer.observe(el));
+}
+
+/* ---------- entrance curtain ---------- */
+
+const root = document.documentElement;
+root.classList.add("reveal-ready"); // the script is running: turn off the CSS failsafe
+const intro = document.querySelector(".intro");
+
+// Timings mirror styles.css: the front curtain starts lifting at 800ms, the
+// back layer is gone by ~1.73s. Start the hero while the curtain is clearing.
+const INTRO_HERO_AT = 800 + 240;
+const INTRO_DONE_AT = 930 + 800 + 60;
+
+if (intro && root.classList.contains("intro-running")) {
+  // The CSS timeline started at first paint; this script may run later, so
+  // read how far along it is instead of assuming we're at zero.
+  const lift = intro
+    .querySelector(".intro-front")
+    .getAnimations()
+    .find((a) => a.animationName === "intro-lift");
+  const elapsed = lift && typeof lift.currentTime === "number" ? lift.currentTime : 0;
+  setTimeout(startReveals, Math.max(0, INTRO_HERO_AT - elapsed));
+  setTimeout(() => {
+    intro.remove();
+    root.classList.remove("intro-running");
+  }, Math.max(0, INTRO_DONE_AT - elapsed));
 } else {
-  revealEls.forEach((el) => el.classList.add("is-in"));
+  if (intro) intro.remove();
+  startReveals();
 }
 
 /* ---------- modal ---------- */

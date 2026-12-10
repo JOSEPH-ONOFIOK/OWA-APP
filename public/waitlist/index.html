@@ -30,9 +30,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/waitlist/styles.css" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    // Runs before first paint. The intro plays once per session and never with reduced motion.
+    (function (d) {
+      var c = d.documentElement.classList;
+      c.add("js");
+      try {
+        if (sessionStorage.getItem("owa-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          c.add("no-intro");
+        } else {
+          c.add("intro-running");
+          sessionStorage.setItem("owa-intro", "1");
+        }
+      } catch (e) {
+        c.add("no-intro");
+      }
+    })(document);
+  </script>
 </head>
 <body>
+  <!-- Entrance: brand curtain that lifts to reveal the page -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro-layer intro-back"></div>
+    <div class="intro-layer intro-front">
+      <img class="intro-logo" src="/waitlist/assets/logo-white.png" width="132" height="35" alt="" />
+    </div>
+  </div>
+
   <header class="container top">
     <img class="logo" data-reveal src="/waitlist/assets/logo.png" width="72" height="19" alt="OWA" />
   </header>

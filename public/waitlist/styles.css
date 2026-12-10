@@ -685,6 +685,108 @@ html.modal-open {
   overflow: hidden;
 }
 
+/* ---------- entrance: brand curtain ----------
+   Fully CSS-timed from first paint, so it clears on schedule even if JS is slow
+   or never loads. JS only syncs the hero reveal to it. */
+
+.intro {
+  display: none;
+}
+
+.js.intro-running {
+  animation: intro-lock 1.9s;
+}
+
+@keyframes intro-lock {
+  from,
+  to {
+    overflow: hidden;
+  }
+}
+
+.js.intro-running .intro {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  animation: intro-done 0s 1.9s forwards;
+}
+
+@keyframes intro-done {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Taller than the screen with a curved bottom edge; the curve only shows while it lifts. */
+.intro-layer {
+  position: absolute;
+  top: 0;
+  left: -10%;
+  width: 120%;
+  height: 118%;
+  border-radius: 0 0 50% 50% / 0 0 14% 14%;
+}
+
+.intro-front {
+  display: grid;
+  place-items: center;
+  padding-bottom: 18%; /* keep the logo optically centred on the visible screen */
+  background: var(--blue);
+  animation: intro-lift 800ms var(--ease-in-out) 800ms forwards;
+}
+
+.intro-back {
+  background: #cfe2ff;
+  animation: intro-lift 800ms var(--ease-in-out) 930ms forwards;
+}
+
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+.intro-logo {
+  width: 132px;
+  height: auto;
+  animation:
+    intro-logo-in 650ms var(--ease-out) 60ms backwards,
+    intro-logo-out 420ms var(--ease-out) 800ms forwards;
+}
+
+@keyframes intro-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+    filter: blur(8px);
+  }
+}
+
+@keyframes intro-logo-out {
+  to {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+}
+
+/* Safety net: if the page script never runs, reveal everything after a moment. */
+.js:not(.reveal-ready) [data-reveal],
+.js:not(.reveal-ready) [data-reveal="words"] .word,
+.js:not(.reveal-ready) .bullets li[data-reveal]::before {
+  animation: reveal-failsafe 0s 3s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+}
+
 /* ---------- motion: entrance + scroll reveals ---------- */
 
 /* Hidden states only apply once JS has flagged <html class="js">, so the page
