@@ -20,7 +20,8 @@ export default function MobileOnlyGate({ children }: { children: React.ReactNode
   const pathname = usePathname();
 
   // The admin console is a desktop web app.
-  if (pathname?.startsWith("/admin")) return <>{children}</>;
+  // /v2 handles its own widths: a phone-sized column, plus a desktop admin console.
+  if (pathname?.startsWith("/admin") || pathname === "/v2" || pathname?.startsWith("/v2/")) return <>{children}</>;
 
   if (isDesktop) {
     return (
